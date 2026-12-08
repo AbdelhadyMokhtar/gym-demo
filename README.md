@@ -1,7 +1,13 @@
-# ERADA — gym demo
+# إرادة — ديمو موقع جيم وتدريب شخصي
 
-Arabic-first RTL demo site for a fictional gym brand (portfolio demo, not a real client).
+موقع تجريبي (ديمو) لجيم وتدريب شخصي: باقات وأسعار، جدول حصص، مدربين، متجر صغير، وحجز حصة تجريبية على واتساب.
 
-Pages: home, packages, schedule, coaches, join, contact, case-study.
+- **الموقع:** https://abdelhadymokhtar.github.io/gym-demo/
+- **ديمو تجريبي:** اسم الجيم والمدربين والأسعار كلها وهمية، مش شغل عميل حقيقي.
+- **شغال على GitHub Pages:** صفحات static بـ HTML و CSS و JavaScript، من غير سيرفر ولا نظام دفع.
 
-Live: https://abdelhadymokhtar.github.io/gym-demo/
+## الصفحات
+`index.html` الرئيسية · `packages.html` الباقات والأسعار · `schedule.html` جدول الحصص · `coaches.html` المدربين · `store.html` المتجر · `join.html` احجز حصة · `contact.html` تواصل · `case-study.html` دراسة الحالة
+
+## المحتوى
+النصوص والأسعار في `content/ar.json` و `content/en.json`، ورقم الواتساب في `assets/js/config.js`.
