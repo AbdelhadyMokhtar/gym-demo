@@ -196,7 +196,7 @@
       return '<div><span class="ti">' + ic(tic) + "</span><span><b>" + esc(x.t) + "</b><small>" + esc(x.d) + "</small></span></div>";
     }).join("") + "</div></div>" +
     '<div class="stats"><div class="wrap">' + (t("stats") || []).map(function (s) {
-      return '<div class="stat"><b>' + esc(s.v) + "</b><span>" + esc(s.label) + "</span></div>";
+      return '<div class="stat"><b class="phn">' + esc(s.v) + "</b><span>" + esc(s.label) + "</span></div>";
     }).join("") + "</div></div>" +
     '<section class="section"><div class="wrap">' +
       '<div class="head"><span class="kicker">' + esc(t("home.featsKicker")) + "</span><h2>" + esc(t("home.featsH")) + "</h2><p>" + esc(t("home.featsP")) + "</p></div>" +
