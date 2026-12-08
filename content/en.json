@@ -1,621 +1,635 @@
 {
- "meta": {
-  "title": "Erada — Gym & Personal Training",
-  "desc": "Erada gym in Maadi: monthly memberships, group classes and personal training. Book a free trial session on WhatsApp."
- },
- "brand": {
-  "name": "ERADA",
-  "nameAr": "Erada",
-  "sub": "Gym & Personal Training"
- },
- "nav": {
-  "home": "Home",
-  "packages": "Memberships",
-  "schedule": "Schedule",
-  "coaches": "Coaches",
-  "join": "Join",
-  "contact": "Contact",
-  "store": "Store"
- },
- "top": {
-  "hours": "Daily 6 am — 12 am",
-  "area": "Maadi — Cairo"
- },
- "cta": {
-  "join": "Book a free session",
-  "wa": "WhatsApp us",
-  "plans": "See memberships",
-  "schedule": "Weekly schedule",
-  "call": "Call us",
-  "all": "All memberships",
-  "send": "Send request on WhatsApp",
-  "coaches": "Meet the coaches",
-  "order": "Order on WhatsApp"
- },
- "stats": [
-  {
-   "v": "12",
-   "label": "years training"
+  "meta": {
+    "title": "Erada — Gym & Personal Training",
+    "desc": "Erada gym in Maadi: monthly memberships, group classes and personal training. Book a free trial session on WhatsApp."
   },
-  {
-   "v": "40+",
-   "label": "classes a week"
+  "brand": {
+    "name": "ERADA",
+    "nameAr": "Erada",
+    "sub": "Gym & Personal Training"
   },
-  {
-   "v": "600",
-   "label": "current members"
+  "nav": {
+    "home": "Home",
+    "packages": "Memberships",
+    "schedule": "Schedule",
+    "coaches": "Coaches",
+    "join": "Join",
+    "contact": "Contact",
+    "store": "Store"
   },
-  {
-   "v": "9",
-   "label": "certified coaches"
+  "top": {
+    "hours": "Daily 6 am — 12 am",
+    "area": "Maadi — Cairo"
+  },
+  "cta": {
+    "join": "Book a free session",
+    "wa": "WhatsApp us",
+    "plans": "See memberships",
+    "schedule": "Weekly schedule",
+    "call": "Call us",
+    "all": "All memberships",
+    "send": "Send request on WhatsApp",
+    "coaches": "Meet the coaches",
+    "order": "Order on WhatsApp"
+  },
+  "stats": [
+    {
+      "v": "12",
+      "label": "years training"
+    },
+    {
+      "v": "40+",
+      "label": "classes a week"
+    },
+    {
+      "v": "600",
+      "label": "current members"
+    },
+    {
+      "v": "9",
+      "label": "certified coaches"
+    }
+  ],
+  "home": {
+    "kicker": "Erada Gym — Maadi",
+    "h1": "Training that <em>changes</em> more than how you look",
+    "lead": "A clear program, a coach beside you, and a measurement every 4 weeks. No big talk, no hidden fees.",
+    "noteA": "First session free",
+    "noteB": "No sign-up fee",
+    "featsKicker": "How we work",
+    "featsH": "Four things we commit to",
+    "featsP": "We don't just sell a membership. We build a plan and measure the result.",
+    "features": [
+      {
+        "t": "A personal plan",
+        "d": "Training and nutrition built around your measurements and goal, not a sheet for everyone."
+      },
+      {
+        "t": "Measured every 4 weeks",
+        "d": "Weight, body fat and measurements — you see whether the numbers move."
+      },
+      {
+        "t": "Small classes",
+        "d": "Eight people maximum, so the coach sees every person."
+      },
+      {
+        "t": "WhatsApp follow-up",
+        "d": "A weekly check on how you're doing, and a plan adjustment when needed."
+      }
+    ],
+    "plansKicker": "Memberships",
+    "plansH": "Pick what fits you",
+    "plansP": "All prices are monthly in Egyptian pounds and include full gym access.",
+    "schedKicker": "Schedule",
+    "schedH": "Group classes",
+    "schedP": "Four classes a day, from 6 am to 10 pm.",
+    "coachesKicker": "Coaches",
+    "coachesH": "Who stands beside you",
+    "coachesP": "Certified coaches, each with their own specialty.",
+    "joinKicker": "Start",
+    "joinH": "Book your free trial",
+    "joinP": "Fill in the details and we'll confirm on WhatsApp the same day.",
+    "notes": [
+      "The trial session is free with no commitment",
+      "We start with measurements and a movement assessment",
+      "You can change your coach at any time"
+    ]
+  },
+  "plans": {
+    "kicker": "Memberships",
+    "h": "Clear packages, no surprises",
+    "p": "All memberships are monthly and renew when you say so. No sign-up fee, no long contracts.",
+    "items": [
+      {
+        "id": "open",
+        "name": "Open gym",
+        "tagline": "For people who know what to do",
+        "price": 900,
+        "period": "month",
+        "tag": "",
+        "features": [
+          {
+            "t": "All-day gym access",
+            "on": true
+          },
+          {
+            "t": "Weights and cardio floor",
+            "on": true
+          },
+          {
+            "t": "Starter training plan",
+            "on": true
+          },
+          {
+            "t": "Group classes",
+            "on": false
+          },
+          {
+            "t": "Coach follow-up",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "group",
+        "name": "Gym + classes",
+        "tagline": "The most chosen",
+        "price": 1400,
+        "period": "month",
+        "tag": "Most popular",
+        "features": [
+          {
+            "t": "Everything in Open gym",
+            "on": true
+          },
+          {
+            "t": "12 group classes a month",
+            "on": true
+          },
+          {
+            "t": "A measurement every 4 weeks",
+            "on": true
+          },
+          {
+            "t": "Starter nutrition plan",
+            "on": true
+          },
+          {
+            "t": "Personal training",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "pt",
+        "name": "Personal training",
+        "tagline": "A coach for you alone",
+        "price": 3200,
+        "period": "month",
+        "tag": "",
+        "features": [
+          {
+            "t": "8 private sessions a month",
+            "on": true
+          },
+          {
+            "t": "Full training and nutrition plan",
+            "on": true
+          },
+          {
+            "t": "Measurement every 2 weeks",
+            "on": true
+          },
+          {
+            "t": "Group classes included",
+            "on": true
+          },
+          {
+            "t": "Daily WhatsApp follow-up",
+            "on": true
+          }
+        ]
+      }
+    ],
+    "note": "Prices shown for display only — this is a demo site with fictional data."
+  },
+  "schedule": {
+    "kicker": "Schedule",
+    "h": "Weekly class schedule",
+    "p": "Pick a day and see what's open. Booking happens on WhatsApp.",
+    "days": [
+      {
+        "id": "sat",
+        "label": "Sat"
+      },
+      {
+        "id": "sun",
+        "label": "Sun"
+      },
+      {
+        "id": "mon",
+        "label": "Mon"
+      },
+      {
+        "id": "tue",
+        "label": "Tue"
+      },
+      {
+        "id": "wed",
+        "label": "Wed"
+      },
+      {
+        "id": "thu",
+        "label": "Thu"
+      },
+      {
+        "id": "fri",
+        "label": "Fri"
+      }
+    ],
+    "cols": {
+      "time": "Time",
+      "class": "Class",
+      "coach": "Coach",
+      "dur": "Length",
+      "spots": "Spots"
+    },
+    "classes": [
+      {
+        "day": "sat",
+        "time": "07:00",
+        "name": "HIIT",
+        "coach": "Hassan",
+        "dur": "45 min",
+        "spots": "3 spots",
+        "status": "hot"
+      },
+      {
+        "day": "sat",
+        "time": "12:00",
+        "name": "Full-body weights",
+        "coach": "Mai",
+        "dur": "60 min",
+        "spots": "6 spots",
+        "status": ""
+      },
+      {
+        "day": "sat",
+        "time": "18:00",
+        "name": "Boxing",
+        "coach": "Karim",
+        "dur": "50 min",
+        "spots": "Full",
+        "status": "full"
+      },
+      {
+        "day": "sat",
+        "time": "20:00",
+        "name": "Stretching",
+        "coach": "Salma",
+        "dur": "40 min",
+        "spots": "8 spots",
+        "status": ""
+      },
+      {
+        "day": "sun",
+        "time": "07:00",
+        "name": "Upper-body weights",
+        "coach": "Hassan",
+        "dur": "60 min",
+        "spots": "4 spots",
+        "status": "hot"
+      },
+      {
+        "day": "sun",
+        "time": "17:00",
+        "name": "Cardio burn",
+        "coach": "Mai",
+        "dur": "45 min",
+        "spots": "7 spots",
+        "status": ""
+      },
+      {
+        "day": "sun",
+        "time": "19:00",
+        "name": "Core",
+        "coach": "Salma",
+        "dur": "30 min",
+        "spots": "5 spots",
+        "status": ""
+      },
+      {
+        "day": "mon",
+        "time": "06:30",
+        "name": "HIIT",
+        "coach": "Karim",
+        "dur": "45 min",
+        "spots": "2 spots",
+        "status": "hot"
+      },
+      {
+        "day": "mon",
+        "time": "13:00",
+        "name": "Lower-body weights",
+        "coach": "Hassan",
+        "dur": "60 min",
+        "spots": "6 spots",
+        "status": ""
+      },
+      {
+        "day": "mon",
+        "time": "20:00",
+        "name": "Boxing",
+        "coach": "Karim",
+        "dur": "50 min",
+        "spots": "3 spots",
+        "status": "hot"
+      },
+      {
+        "day": "tue",
+        "time": "07:00",
+        "name": "Cardio burn",
+        "coach": "Mai",
+        "dur": "45 min",
+        "spots": "8 spots",
+        "status": ""
+      },
+      {
+        "day": "tue",
+        "time": "18:00",
+        "name": "Full-body weights",
+        "coach": "Hassan",
+        "dur": "60 min",
+        "spots": "5 spots",
+        "status": ""
+      },
+      {
+        "day": "tue",
+        "time": "21:00",
+        "name": "Stretching",
+        "coach": "Salma",
+        "dur": "40 min",
+        "spots": "8 spots",
+        "status": ""
+      },
+      {
+        "day": "wed",
+        "time": "06:30",
+        "name": "HIIT",
+        "coach": "Karim",
+        "dur": "45 min",
+        "spots": "4 spots",
+        "status": "hot"
+      },
+      {
+        "day": "wed",
+        "time": "12:00",
+        "name": "Core",
+        "coach": "Salma",
+        "dur": "30 min",
+        "spots": "6 spots",
+        "status": ""
+      },
+      {
+        "day": "wed",
+        "time": "19:00",
+        "name": "Upper-body weights",
+        "coach": "Mai",
+        "dur": "60 min",
+        "spots": "7 spots",
+        "status": ""
+      },
+      {
+        "day": "thu",
+        "time": "07:00",
+        "name": "Lower-body weights",
+        "coach": "Hassan",
+        "dur": "60 min",
+        "spots": "3 spots",
+        "status": "hot"
+      },
+      {
+        "day": "thu",
+        "time": "17:00",
+        "name": "Boxing",
+        "coach": "Karim",
+        "dur": "50 min",
+        "spots": "Full",
+        "status": "full"
+      },
+      {
+        "day": "thu",
+        "time": "20:00",
+        "name": "Cardio burn",
+        "coach": "Mai",
+        "dur": "45 min",
+        "spots": "8 spots",
+        "status": ""
+      },
+      {
+        "day": "fri",
+        "time": "10:00",
+        "name": "Full body",
+        "coach": "Hassan",
+        "dur": "60 min",
+        "spots": "6 spots",
+        "status": ""
+      },
+      {
+        "day": "fri",
+        "time": "12:00",
+        "name": "Stretching",
+        "coach": "Salma",
+        "dur": "40 min",
+        "spots": "8 spots",
+        "status": ""
+      }
+    ]
+  },
+  "coaches": {
+    "kicker": "Coaches",
+    "h": "The team",
+    "p": "Four specialist coaches, each responsible for a small group.",
+    "items": [
+      {
+        "n": "Hassan Abdelrahman",
+        "init": "H",
+        "role": "Strength & weights",
+        "bio": "12 years coaching strength, NSCA certified. Specialises in lifting and return-to-training.",
+        "tags": [
+          "Strength",
+          "Rehab"
+        ]
+      },
+      {
+        "n": "Mai Samy",
+        "init": "M",
+        "role": "Fitness & fat loss",
+        "bio": "Certified fitness coach building cardio and fat-loss programs for men and women.",
+        "tags": [
+          "Cardio",
+          "Nutrition"
+        ]
+      },
+      {
+        "n": "Karim Fouad",
+        "init": "K",
+        "role": "Boxing & HIIT",
+        "bio": "Former boxing champion who turns a class into a full-body session in 50 minutes.",
+        "tags": [
+          "Boxing",
+          "HIIT"
+        ]
+      },
+      {
+        "n": "Salma Mounir",
+        "init": "S",
+        "role": "Mobility & injuries",
+        "bio": "Physiotherapy specialist in charge of stretching, core work and minor injuries.",
+        "tags": [
+          "Mobility",
+          "Core"
+        ]
+      }
+    ]
+  },
+  "join": {
+    "kicker": "Start",
+    "h": "Book your free trial",
+    "p": "Your first session is free, and we start with measurements and a movement assessment before any training.",
+    "formH": "Booking details",
+    "name": "Name",
+    "namePh": "Your name",
+    "goal": "Your goal",
+    "goals": [
+      "Lose weight",
+      "Build muscle",
+      "General fitness",
+      "Injury rehab"
+    ],
+    "plan": "Membership you're considering",
+    "planOther": "Not sure yet",
+    "time": "Preferred time",
+    "slots": [
+      "6 am",
+      "12 pm",
+      "5 pm",
+      "7 pm",
+      "9 pm"
+    ],
+    "phone": "Mobile (optional)",
+    "phonePh": "01xxxxxxxxx",
+    "note": "Anything we should know? (optional)",
+    "notePh": "Old injury, doctor's note, or a question...",
+    "summary": "Will be sent on WhatsApp:",
+    "policyH": "Before you book",
+    "policy": [
+      "The trial session is completely free.",
+      "We'll confirm the time with you on WhatsApp.",
+      "Come in sportswear and trainers."
+    ]
+  },
+  "contact": {
+    "kicker": "Contact",
+    "h": "Come see the place",
+    "p": "The gym is in Maadi and opens at 6 am. Your first visit is free.",
+    "addrH": "Address",
+    "addr": "12 Street 201, Degla, Maadi, Cairo",
+    "addrNote": "Nearest metro: Maadi — 10 minutes on foot",
+    "phoneH": "Phone",
+    "hoursH": "Hours",
+    "hours": [
+      {
+        "d": "Sat — Thu",
+        "t": "06:00 — 00:00"
+      },
+      {
+        "d": "Friday",
+        "t": "10:00 — 22:00"
+      },
+      {
+        "d": "Coaches",
+        "t": "07:00 — 22:00"
+      }
+    ],
+    "extraH": "Before you come",
+    "extra": "Lockers and showers are available, and towels are sold at reception. No private parking, but there is a side street.",
+    "faqH": "Common questions",
+    "faq": [
+      {
+        "q": "Is there a trial session?",
+        "a": "Yes — the first session is free and includes measurements and an assessment."
+      },
+      {
+        "q": "Do you take cards?",
+        "a": "Yes — Visa, Mastercard, cash and mobile wallets."
+      },
+      {
+        "q": "Are there women's classes?",
+        "a": "Yes, dedicated times with female coaches."
+      },
+      {
+        "q": "Can I freeze my membership?",
+        "a": "Yes — two weeks a month for travel or injury."
+      }
+    ]
+  },
+  "foot": {
+    "about": "A gym and personal training studio in Maadi. A clear program, a coach beside you, and a measurement every 4 weeks.",
+    "linksH": "Pages",
+    "contactH": "Contact",
+    "demo": "Demo website — fictional data",
+    "rights": "All rights reserved"
+  },
+  "js": {
+    "required": "Please add your name and pick a goal.",
+    "summaryTpl": "Trial session request — {name} — Goal: {goal} — Membership: {plan} — Time: {time}",
+    "phoneTpl": "Mobile: {phone}",
+    "noteTpl": "Notes: {note}",
+    "waIntro": "Hello, I'd like to book a free trial session.",
+    "orderTpl": "Hello, I would like to order {name} - {price} from the Erada store.",
+    "egp": "EGP"
+  },
+  "store": {
+    "h": "Store",
+    "p": "Products we actually use in the gym. Prices in EGP; orders go through WhatsApp and we confirm with you.",
+    "note": "Pay cash at the gym or by transfer; pickup at reception. Prices are updated monthly.",
+    "items": [
+      {
+        "art": "protein",
+        "tag": "Supplements",
+        "name": "Whey protein 2 kg",
+        "desc": "Chocolate or vanilla, 24 g of protein per scoop.",
+        "price": "3200"
+      },
+      {
+        "art": "shaker",
+        "tag": "Gear",
+        "name": "ERADA shaker 700 ml",
+        "desc": "Steel body with a mixing grid and a padded grip.",
+        "price": "450"
+      },
+      {
+        "art": "tee",
+        "tag": "Apparel",
+        "name": "ERADA tee",
+        "desc": "Heavy cotton, S-XXL, black or lime.",
+        "price": "650"
+      },
+      {
+        "art": "gloves",
+        "tag": "Gear",
+        "name": "Training gloves",
+        "desc": "Padded palm with a wrist strap, S/M/L.",
+        "price": "380"
+      },
+      {
+        "art": "belt",
+        "tag": "Gear",
+        "name": "4-inch lifting belt",
+        "desc": "Full-grain leather with a steel buckle, for heavy sets.",
+        "price": "950"
+      },
+      {
+        "art": "towel",
+        "tag": "Gear",
+        "name": "Microfibre towel",
+        "desc": "Dries fast and packs small.",
+        "price": "250"
+      }
+    ]
+  },
+  "cart": {
+    "h": "Your order",
+    "add": "Add to cart",
+    "added": "Added ✓",
+    "empty": "Your cart is empty — add products from the store.",
+    "total": "Total",
+    "send": "Send order on WhatsApp",
+    "remove": "Remove",
+    "close": "Close",
+    "note": "Pay cash at the gym or by transfer; pickup at reception.",
+    "msgHdr": "Hello, I'd like to order from Erada store:",
+    "msgTotal": "Total"
   }
- ],
- "home": {
-  "kicker": "Erada Gym — Maadi",
-  "h1": "Training that <em>changes</em> more than how you look",
-  "lead": "A clear program, a coach beside you, and a measurement every 4 weeks. No big talk, no hidden fees.",
-  "noteA": "First session free",
-  "noteB": "No sign-up fee",
-  "featsKicker": "How we work",
-  "featsH": "Four things we commit to",
-  "featsP": "We don't just sell a membership. We build a plan and measure the result.",
-  "features": [
-   {
-    "t": "A personal plan",
-    "d": "Training and nutrition built around your measurements and goal, not a sheet for everyone."
-   },
-   {
-    "t": "Measured every 4 weeks",
-    "d": "Weight, body fat and measurements — you see whether the numbers move."
-   },
-   {
-    "t": "Small classes",
-    "d": "Eight people maximum, so the coach sees every person."
-   },
-   {
-    "t": "WhatsApp follow-up",
-    "d": "A weekly check on how you're doing, and a plan adjustment when needed."
-   }
-  ],
-  "plansKicker": "Memberships",
-  "plansH": "Pick what fits you",
-  "plansP": "All prices are monthly in Egyptian pounds and include full gym access.",
-  "schedKicker": "Schedule",
-  "schedH": "Group classes",
-  "schedP": "Four classes a day, from 6 am to 10 pm.",
-  "coachesKicker": "Coaches",
-  "coachesH": "Who stands beside you",
-  "coachesP": "Certified coaches, each with their own specialty.",
-  "joinKicker": "Start",
-  "joinH": "Book your free trial",
-  "joinP": "Fill in the details and we'll confirm on WhatsApp the same day.",
-  "notes": [
-   "The trial session is free with no commitment",
-   "We start with measurements and a movement assessment",
-   "You can change your coach at any time"
-  ]
- },
- "plans": {
-  "kicker": "Memberships",
-  "h": "Clear packages, no surprises",
-  "p": "All memberships are monthly and renew when you say so. No sign-up fee, no long contracts.",
-  "items": [
-   {
-    "id": "open",
-    "name": "Open gym",
-    "tagline": "For people who know what to do",
-    "price": 900,
-    "period": "month",
-    "tag": "",
-    "features": [
-     {
-      "t": "All-day gym access",
-      "on": true
-     },
-     {
-      "t": "Weights and cardio floor",
-      "on": true
-     },
-     {
-      "t": "Starter training plan",
-      "on": true
-     },
-     {
-      "t": "Group classes",
-      "on": false
-     },
-     {
-      "t": "Coach follow-up",
-      "on": false
-     }
-    ]
-   },
-   {
-    "id": "group",
-    "name": "Gym + classes",
-    "tagline": "The most chosen",
-    "price": 1400,
-    "period": "month",
-    "tag": "Most popular",
-    "features": [
-     {
-      "t": "Everything in Open gym",
-      "on": true
-     },
-     {
-      "t": "12 group classes a month",
-      "on": true
-     },
-     {
-      "t": "A measurement every 4 weeks",
-      "on": true
-     },
-     {
-      "t": "Starter nutrition plan",
-      "on": true
-     },
-     {
-      "t": "Personal training",
-      "on": false
-     }
-    ]
-   },
-   {
-    "id": "pt",
-    "name": "Personal training",
-    "tagline": "A coach for you alone",
-    "price": 3200,
-    "period": "month",
-    "tag": "",
-    "features": [
-     {
-      "t": "8 private sessions a month",
-      "on": true
-     },
-     {
-      "t": "Full training and nutrition plan",
-      "on": true
-     },
-     {
-      "t": "Measurement every 2 weeks",
-      "on": true
-     },
-     {
-      "t": "Group classes included",
-      "on": true
-     },
-     {
-      "t": "Daily WhatsApp follow-up",
-      "on": true
-     }
-    ]
-   }
-  ],
-  "note": "Prices shown for display only — this is a demo site with fictional data."
- },
- "schedule": {
-  "kicker": "Schedule",
-  "h": "Weekly class schedule",
-  "p": "Pick a day and see what's open. Booking happens on WhatsApp.",
-  "days": [
-   {
-    "id": "sat",
-    "label": "Sat"
-   },
-   {
-    "id": "sun",
-    "label": "Sun"
-   },
-   {
-    "id": "mon",
-    "label": "Mon"
-   },
-   {
-    "id": "tue",
-    "label": "Tue"
-   },
-   {
-    "id": "wed",
-    "label": "Wed"
-   },
-   {
-    "id": "thu",
-    "label": "Thu"
-   },
-   {
-    "id": "fri",
-    "label": "Fri"
-   }
-  ],
-  "cols": {
-   "time": "Time",
-   "class": "Class",
-   "coach": "Coach",
-   "dur": "Length",
-   "spots": "Spots"
-  },
-  "classes": [
-   {
-    "day": "sat",
-    "time": "07:00",
-    "name": "HIIT",
-    "coach": "Hassan",
-    "dur": "45 min",
-    "spots": "3 spots",
-    "status": "hot"
-   },
-   {
-    "day": "sat",
-    "time": "12:00",
-    "name": "Full-body weights",
-    "coach": "Mai",
-    "dur": "60 min",
-    "spots": "6 spots",
-    "status": ""
-   },
-   {
-    "day": "sat",
-    "time": "18:00",
-    "name": "Boxing",
-    "coach": "Karim",
-    "dur": "50 min",
-    "spots": "Full",
-    "status": "full"
-   },
-   {
-    "day": "sat",
-    "time": "20:00",
-    "name": "Stretching",
-    "coach": "Salma",
-    "dur": "40 min",
-    "spots": "8 spots",
-    "status": ""
-   },
-   {
-    "day": "sun",
-    "time": "07:00",
-    "name": "Upper-body weights",
-    "coach": "Hassan",
-    "dur": "60 min",
-    "spots": "4 spots",
-    "status": "hot"
-   },
-   {
-    "day": "sun",
-    "time": "17:00",
-    "name": "Cardio burn",
-    "coach": "Mai",
-    "dur": "45 min",
-    "spots": "7 spots",
-    "status": ""
-   },
-   {
-    "day": "sun",
-    "time": "19:00",
-    "name": "Core",
-    "coach": "Salma",
-    "dur": "30 min",
-    "spots": "5 spots",
-    "status": ""
-   },
-   {
-    "day": "mon",
-    "time": "06:30",
-    "name": "HIIT",
-    "coach": "Karim",
-    "dur": "45 min",
-    "spots": "2 spots",
-    "status": "hot"
-   },
-   {
-    "day": "mon",
-    "time": "13:00",
-    "name": "Lower-body weights",
-    "coach": "Hassan",
-    "dur": "60 min",
-    "spots": "6 spots",
-    "status": ""
-   },
-   {
-    "day": "mon",
-    "time": "20:00",
-    "name": "Boxing",
-    "coach": "Karim",
-    "dur": "50 min",
-    "spots": "3 spots",
-    "status": "hot"
-   },
-   {
-    "day": "tue",
-    "time": "07:00",
-    "name": "Cardio burn",
-    "coach": "Mai",
-    "dur": "45 min",
-    "spots": "8 spots",
-    "status": ""
-   },
-   {
-    "day": "tue",
-    "time": "18:00",
-    "name": "Full-body weights",
-    "coach": "Hassan",
-    "dur": "60 min",
-    "spots": "5 spots",
-    "status": ""
-   },
-   {
-    "day": "tue",
-    "time": "21:00",
-    "name": "Stretching",
-    "coach": "Salma",
-    "dur": "40 min",
-    "spots": "8 spots",
-    "status": ""
-   },
-   {
-    "day": "wed",
-    "time": "06:30",
-    "name": "HIIT",
-    "coach": "Karim",
-    "dur": "45 min",
-    "spots": "4 spots",
-    "status": "hot"
-   },
-   {
-    "day": "wed",
-    "time": "12:00",
-    "name": "Core",
-    "coach": "Salma",
-    "dur": "30 min",
-    "spots": "6 spots",
-    "status": ""
-   },
-   {
-    "day": "wed",
-    "time": "19:00",
-    "name": "Upper-body weights",
-    "coach": "Mai",
-    "dur": "60 min",
-    "spots": "7 spots",
-    "status": ""
-   },
-   {
-    "day": "thu",
-    "time": "07:00",
-    "name": "Lower-body weights",
-    "coach": "Hassan",
-    "dur": "60 min",
-    "spots": "3 spots",
-    "status": "hot"
-   },
-   {
-    "day": "thu",
-    "time": "17:00",
-    "name": "Boxing",
-    "coach": "Karim",
-    "dur": "50 min",
-    "spots": "Full",
-    "status": "full"
-   },
-   {
-    "day": "thu",
-    "time": "20:00",
-    "name": "Cardio burn",
-    "coach": "Mai",
-    "dur": "45 min",
-    "spots": "8 spots",
-    "status": ""
-   },
-   {
-    "day": "fri",
-    "time": "10:00",
-    "name": "Full body",
-    "coach": "Hassan",
-    "dur": "60 min",
-    "spots": "6 spots",
-    "status": ""
-   },
-   {
-    "day": "fri",
-    "time": "12:00",
-    "name": "Stretching",
-    "coach": "Salma",
-    "dur": "40 min",
-    "spots": "8 spots",
-    "status": ""
-   }
-  ]
- },
- "coaches": {
-  "kicker": "Coaches",
-  "h": "The team",
-  "p": "Four specialist coaches, each responsible for a small group.",
-  "items": [
-   {
-    "n": "Hassan Abdelrahman",
-    "init": "H",
-    "role": "Strength & weights",
-    "bio": "12 years coaching strength, NSCA certified. Specialises in lifting and return-to-training.",
-    "tags": [
-     "Strength",
-     "Rehab"
-    ]
-   },
-   {
-    "n": "Mai Samy",
-    "init": "M",
-    "role": "Fitness & fat loss",
-    "bio": "Certified fitness coach building cardio and fat-loss programs for men and women.",
-    "tags": [
-     "Cardio",
-     "Nutrition"
-    ]
-   },
-   {
-    "n": "Karim Fouad",
-    "init": "K",
-    "role": "Boxing & HIIT",
-    "bio": "Former boxing champion who turns a class into a full-body session in 50 minutes.",
-    "tags": [
-     "Boxing",
-     "HIIT"
-    ]
-   },
-   {
-    "n": "Salma Mounir",
-    "init": "S",
-    "role": "Mobility & injuries",
-    "bio": "Physiotherapy specialist in charge of stretching, core work and minor injuries.",
-    "tags": [
-     "Mobility",
-     "Core"
-    ]
-   }
-  ]
- },
- "join": {
-  "kicker": "Start",
-  "h": "Book your free trial",
-  "p": "Your first session is free, and we start with measurements and a movement assessment before any training.",
-  "formH": "Booking details",
-  "name": "Name",
-  "namePh": "Your name",
-  "goal": "Your goal",
-  "goals": [
-   "Lose weight",
-   "Build muscle",
-   "General fitness",
-   "Injury rehab"
-  ],
-  "plan": "Membership you're considering",
-  "planOther": "Not sure yet",
-  "time": "Preferred time",
-  "slots": [
-   "6 am",
-   "12 pm",
-   "5 pm",
-   "7 pm",
-   "9 pm"
-  ],
-  "phone": "Mobile (optional)",
-  "phonePh": "01xxxxxxxxx",
-  "note": "Anything we should know? (optional)",
-  "notePh": "Old injury, doctor's note, or a question...",
-  "summary": "Will be sent on WhatsApp:",
-  "policyH": "Before you book",
-  "policy": [
-   "The trial session is completely free.",
-   "We'll confirm the time with you on WhatsApp.",
-   "Come in sportswear and trainers."
-  ]
- },
- "contact": {
-  "kicker": "Contact",
-  "h": "Come see the place",
-  "p": "The gym is in Maadi and opens at 6 am. Your first visit is free.",
-  "addrH": "Address",
-  "addr": "12 Street 201, Degla, Maadi, Cairo",
-  "addrNote": "Nearest metro: Maadi — 10 minutes on foot",
-  "phoneH": "Phone",
-  "hoursH": "Hours",
-  "hours": [
-   {
-    "d": "Sat — Thu",
-    "t": "06:00 — 00:00"
-   },
-   {
-    "d": "Friday",
-    "t": "10:00 — 22:00"
-   },
-   {
-    "d": "Coaches",
-    "t": "07:00 — 22:00"
-   }
-  ],
-  "extraH": "Before you come",
-  "extra": "Lockers and showers are available, and towels are sold at reception. No private parking, but there is a side street.",
-  "faqH": "Common questions",
-  "faq": [
-   {
-    "q": "Is there a trial session?",
-    "a": "Yes — the first session is free and includes measurements and an assessment."
-   },
-   {
-    "q": "Do you take cards?",
-    "a": "Yes — Visa, Mastercard, cash and mobile wallets."
-   },
-   {
-    "q": "Are there women's classes?",
-    "a": "Yes, dedicated times with female coaches."
-   },
-   {
-    "q": "Can I freeze my membership?",
-    "a": "Yes — two weeks a month for travel or injury."
-   }
-  ]
- },
- "foot": {
-  "about": "A gym and personal training studio in Maadi. A clear program, a coach beside you, and a measurement every 4 weeks.",
-  "linksH": "Pages",
-  "contactH": "Contact",
-  "demo": "Demo website — fictional data",
-  "rights": "All rights reserved"
- },
- "js": {
-  "required": "Please add your name and pick a goal.",
-  "summaryTpl": "Trial session request — {name} — Goal: {goal} — Membership: {plan} — Time: {time}",
-  "phoneTpl": "Mobile: {phone}",
-  "noteTpl": "Notes: {note}",
-  "waIntro": "Hello, I'd like to book a free trial session.",
-  "orderTpl": "Hello, I would like to order {name} - {price} from the Erada store."
- },
- "store": {
-  "h": "Store",
-  "p": "Products we actually use in the gym. Prices in EGP; orders go through WhatsApp and we confirm with you.",
-  "note": "Pay cash at the gym or by transfer; pickup at reception. Prices are updated monthly.",
-  "items": [
-   {
-    "art": "protein",
-    "tag": "Supplements",
-    "name": "Whey protein 2 kg",
-    "desc": "Chocolate or vanilla, 24 g of protein per scoop.",
-    "price": "3,200 EGP"
-   },
-   {
-    "art": "shaker",
-    "tag": "Gear",
-    "name": "ERADA shaker 700 ml",
-    "desc": "Steel body with a mixing grid and a padded grip.",
-    "price": "450 EGP"
-   },
-   {
-    "art": "tee",
-    "tag": "Apparel",
-    "name": "ERADA tee",
-    "desc": "Heavy cotton, S-XXL, black or lime.",
-    "price": "650 EGP"
-   },
-   {
-    "art": "gloves",
-    "tag": "Gear",
-    "name": "Training gloves",
-    "desc": "Padded palm with a wrist strap, S/M/L.",
-    "price": "380 EGP"
-   },
-   {
-    "art": "belt",
-    "tag": "Gear",
-    "name": "4-inch lifting belt",
-    "desc": "Full-grain leather with a steel buckle, for heavy sets.",
-    "price": "950 EGP"
-   },
-   {
-    "art": "towel",
-    "tag": "Gear",
-    "name": "Microfibre towel",
-    "desc": "Dries fast and packs small.",
-    "price": "250 EGP"
-   }
-  ]
- }
 }
