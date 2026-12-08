@@ -1,0 +1,325 @@
+/* Erada — renderer */
+(function () {
+  "use strict";
+  var C = window.CONFIG || {};
+  var LANG_KEY = C.storageKey || "erada-lang";
+  var lang = localStorage.getItem(LANG_KEY) || C.defaultLang || "ar";
+  var data = null;
+  var page = document.body.getAttribute("data-page") || "home";
+
+  var I = {
+    dumbbell: '<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',
+    bolt: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
+    chart: '<path d="M4 19V5M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/>',
+    users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M17 6.5a3 3 0 0 1 0 5.8M18 20c0-2.4-.7-4-2-5"/>',
+    wa: '<path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M9 8.5c0 3 2.5 5.5 5.5 5.5.8 0 1.2-.7 1.2-1.2l-1.8-.9-.9.9c-1.2-.4-2.3-1.5-2.7-2.7l.9-.9-.9-1.8c-.5 0-1.3.4-1.3 1.1Z"/>',
+    check: '<path d="M5 13l4 4L19 7"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    pin: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
+    phone: '<path d="M5 4h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    heart: '<path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 7a4 4 0 0 1 7 3.7C19 15.6 12 20 12 20Z"/>'
+  };
+  function ic(name, cls) {
+    return '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[name] || I.dumbbell) + "</svg>";
+  }
+  function t(p) {
+    var parts = p.split("."), v = data;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return ""; v = v[parts[i]]; }
+    return v == null ? "" : v;
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function num(n) {
+    try { return Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-GB"); } catch (e) { return String(n); }
+  }
+  function waLink(text) { return "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(text); }
+  var NAV = ["home", "packages", "schedule", "coaches", "join", "contact"];
+  function href(p) { return p === "home" ? "index.html" : p + ".html"; }
+
+  function chrome() {
+    var nav = NAV.map(function (k) {
+      var cur = page === k ? ' aria-current="page"' : "";
+      return '<a href="' + href(k) + '"' + cur + ">" + esc(t("nav." + k)) + "</a>";
+    }).join("");
+    var top = document.getElementById("site-top");
+    if (top) {
+      top.innerHTML = '<div class="wrap">' +
+        '<a class="logo" href="index.html"><b>' + esc(t("brand.name")) + "</b><span>" + esc(t("brand.nameAr")) + "</span></a>" +
+        '<nav class="nav" aria-label="Main">' + nav + "</nav>" +
+        '<div class="top-cta">' +
+          '<button class="lang" type="button" id="langBtn">' + (lang === "ar" ? "EN" : "ع") + "</button>" +
+          '<a class="btn btn-lime btn-sm" href="join.html">' + esc(t("cta.join")) + "</a>" +
+        "</div></div>";
+      var lb = document.getElementById("langBtn");
+      if (lb) lb.addEventListener("click", function () {
+        lang = lang === "ar" ? "en" : "ar";
+        localStorage.setItem(LANG_KEY, lang);
+        load();
+      });
+    }
+    var foot = document.getElementById("site-foot");
+    if (foot) {
+      foot.innerHTML = '<div class="wrap"><div class="cols">' +
+        '<div><a class="logo" href="index.html"><b>' + esc(t("brand.name")) + "</b><span>" + esc(t("brand.nameAr")) + "</span></a>" +
+          '<p style="margin-top:14px;max-width:34ch;font-size:14.5px;color:#9BA396">' + esc(t("foot.about")) + "</p>" +
+          '<p style="margin-top:16px"><span class="demo-tag">' + esc(t("foot.demo")) + "</span></p></div>" +
+        '<div><h4>' + esc(t("foot.linksH")) + '</h4><div class="flinks">' +
+          NAV.map(function (k) { return '<a href="' + href(k) + '">' + esc(t("nav." + k)) + "</a>"; }).join("") +
+          '<a href="case-study.html">' + (lang === "ar" ? "دراسة الحالة" : "Case study") + "</a></div></div>" +
+        '<div><h4>' + esc(t("foot.contactH")) + '</h4><div class="flinks">' +
+          '<a class="num" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + "</a>" +
+          '<a href="' + waLink(t("js.waIntro")) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+          "<span style=\"color:#9BA396\">" + esc(t("contact.addr")) + "</span>" +
+          "<span style=\"color:#9BA396\">" + esc(t("top.hours")) + "</span></div></div>" +
+        "</div>" +
+        '<div class="base"><span>© ' + new Date().getFullYear() + " " + esc(t("brand.nameAr")) + " — " + esc(t("foot.rights")) + '</span><span>' + esc(t("foot.demo")) + "</span></div></div>";
+    }
+    var m = document.getElementById("mcta");
+    if (m) {
+      m.innerHTML = '<a class="btn btn-wa" href="' + waLink(t("js.waIntro")) + '" target="_blank" rel="noopener">' + ic("wa") + " " + esc(t("cta.wa")) + "</a>" +
+        '<a class="btn btn-lime" href="join.html">' + esc(t("cta.join")) + "</a>";
+    }
+  }
+
+  function pageHead(key, hKey, pKey) {
+    return '<section class="phead"><div class="wrap">' +
+      '<div class="crumbs">' + esc(t("nav.home")) + " / " + esc(t("nav." + key)) + "</div>" +
+      "<h1>" + esc(t(hKey || (key + ".h"))) + "</h1>" +
+      "<p>" + esc(t(pKey || (key + ".p"))) + "</p></div></section>";
+  }
+
+  function planCard(pl) {
+    return '<div class="plan' + (pl.tag ? " pop" : "") + '">' +
+      (pl.tag ? '<span class="tag">' + esc(pl.tag) + "</span>" : "") +
+      "<h3>" + esc(pl.name) + "</h3>" +
+      '<div class="sub">' + esc(pl.tagline) + "</div>" +
+      '<div class="price"><b>' + esc(num(pl.price)) + "</b><small>" + esc(pl.period) + "</small></div>" +
+      "<ul>" + (pl.features || []).map(function (f) {
+        return '<li class="' + (f.on ? "" : "off") + '">' + ic(f.on ? "check" : "x") + "<span>" + esc(f.t) + "</span></li>";
+      }).join("") + "</ul>" +
+      '<a class="btn ' + (pl.tag ? "btn-lime" : "btn-ghost") + ' btn-full" href="join.html">' + esc(t("cta.join")) + "</a>" +
+    "</div>";
+  }
+
+  function coachCard(c) {
+    return '<div class="trainer"><div class="av">' + esc(c.init) + "</div>" +
+      "<b>" + esc(c.n) + '</b><div class="role">' + esc(c.role) + "</div>" +
+      "<p>" + esc(c.bio) + "</p></div>";
+  }
+
+  function joinBlock(prefix) {
+    var goals = (t("join.goals") || []).map(function (g) { return "<option>" + esc(g) + "</option>"; }).join("");
+    var slots = (t("join.slots") || []).map(function (g) { return "<option>" + esc(g) + "</option>"; }).join("");
+    var plans = (t("plans.items") || []).map(function (p) { return "<option>" + esc(p.name) + "</option>"; }).join("") +
+      "<option>" + esc(t("join.planOther")) + "</option>";
+    var notes = (t("home.notes") || []).map(function (n) { return "<li>" + ic("check") + "<span>" + esc(n) + "</span></li>"; }).join("");
+    return '<div class="join"><div>' +
+      '<span class="kicker">' + esc(t("join.kicker")) + "</span>" +
+      "<h2 style=\"margin-top:14px\">" + esc(t("join.h")) + "</h2>" +
+      "<p>" + esc(t("join.p")) + "</p>" +
+      '<ul class="notes">' + notes + "</ul></div>" +
+      '<form class="form" id="' + prefix + 'Form" novalidate>' +
+        '<div class="f-row">' +
+          '<div class="f-field"><label for="' + prefix + 'Name">' + esc(t("join.name")) + '</label><input id="' + prefix + 'Name" type="text" placeholder="' + esc(t("join.namePh")) + '"></div>' +
+          '<div class="f-field"><label for="' + prefix + 'Goal">' + esc(t("join.goal")) + '</label><select id="' + prefix + 'Goal">' + goals + "</select></div>" +
+        "</div>" +
+        '<div class="f-row">' +
+          '<div class="f-field"><label for="' + prefix + 'Plan">' + esc(t("join.plan")) + '</label><select id="' + prefix + 'Plan">' + plans + "</select></div>" +
+          '<div class="f-field"><label for="' + prefix + 'Time">' + esc(t("join.time")) + '</label><select id="' + prefix + 'Time">' + slots + "</select></div>" +
+        "</div>" +
+        '<div class="f-field"><label for="' + prefix + 'Phone">' + esc(t("join.phone")) + '</label><input id="' + prefix + 'Phone" type="tel" placeholder="' + esc(t("join.phonePh")) + '" dir="ltr"></div>' +
+        '<div class="f-field"><label for="' + prefix + 'Note">' + esc(t("join.note")) + '</label><input id="' + prefix + 'Note" type="text" placeholder="' + esc(t("join.notePh")) + '"></div>' +
+        '<p class="sum" id="' + prefix + 'Sum"></p>' +
+        '<button class="btn btn-wa btn-full" type="submit">' + esc(t("cta.send")) + "</button>" +
+        '<p class="err" id="' + prefix + 'Err"></p>' +
+      "</form></div>";
+  }
+
+  function wireJoin(prefix) {
+    var f = document.getElementById(prefix + "Form");
+    if (!f) return;
+    var name = document.getElementById(prefix + "Name"), goal = document.getElementById(prefix + "Goal"),
+      plan = document.getElementById(prefix + "Plan"), time = document.getElementById(prefix + "Time"),
+      phone = document.getElementById(prefix + "Phone"), note = document.getElementById(prefix + "Note"),
+      sum = document.getElementById(prefix + "Sum"), err = document.getElementById(prefix + "Err");
+    function build() {
+      var s = t("js.summaryTpl").replace("{name}", name.value.trim() || "…")
+        .replace("{goal}", goal.value).replace("{plan}", plan.value).replace("{time}", time.value);
+      if (phone.value.trim()) s += "\n" + t("js.phoneTpl").replace("{phone}", phone.value.trim());
+      if (note.value.trim()) s += "\n" + t("js.noteTpl").replace("{note}", note.value.trim());
+      sum.textContent = t("join.summary") + "\n" + s;
+      return s;
+    }
+    ["input", "change"].forEach(function (ev) {
+      f.addEventListener(ev, build);
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!name.value.trim()) { err.textContent = t("js.required"); err.style.display = "block"; name.focus(); return; }
+      err.style.display = "none";
+      window.open(waLink(t("js.waIntro") + "\n" + build()), "_blank", "noopener");
+    });
+    build();
+  }
+
+  var R = {};
+
+  R.home = function () {
+    var plans = t("plans.items") || [];
+    var coaches = t("coaches.items") || [];
+    return '<section class="hero"><div class="wrap">' +
+      '<div><span class="kicker">' + esc(t("home.kicker")) + "</span>" +
+        "<h1>" + t("home.h1") + "</h1><p>" + esc(t("home.lead")) + "</p>" +
+        '<div class="hero-actions"><a class="btn btn-lime" href="join.html">' + esc(t("cta.join")) + "</a>" +
+        '<a class="btn btn-ghost" href="packages.html">' + esc(t("cta.plans")) + "</a></div>" +
+        '<div class="hero-note"><span>' + ic("check") + " " + esc(t("home.noteA")) + "</span><span>" + ic("check") + " " + esc(t("home.noteB")) + "</span></div>" +
+      "</div>" +
+      '<div class="hero-art"><span class="big">12</span>' +
+        '<svg viewBox="0 0 240 240" aria-hidden="true">' +
+          '<circle cx="120" cy="120" r="104" stroke-opacity=".22"/>' +
+          '<path d="M52 120h136"/>' +
+          '<path d="M60 96v48M76 88v64M180 88v64M164 96v48"/>' +
+          '<circle cx="120" cy="120" r="14" stroke-opacity=".6"/>' +
+        "</svg></div>" +
+    "</div></section>" +
+    '<div class="stats"><div class="wrap">' + (t("stats") || []).map(function (s) {
+      return '<div class="stat"><b>' + esc(s.v) + "</b><span>" + esc(s.label) + "</span></div>";
+    }).join("") + "</div></div>" +
+    '<section class="section"><div class="wrap">' +
+      '<div class="head"><span class="kicker">' + esc(t("home.featsKicker")) + "</span><h2>" + esc(t("home.featsH")) + "</h2><p>" + esc(t("home.featsP")) + "</p></div>" +
+      '<div class="feats">' + (t("home.features") || []).map(function (f, i) {
+        var ics = ["dumbbell", "chart", "users", "wa"];
+        return '<div class="feat">' + ic(ics[i] || "check") + "<b>" + esc(f.t) + "</b><p>" + esc(f.d) + "</p></div>";
+      }).join("") + "</div>" +
+    "</div></section>" +
+    '<section class="section surf"><div class="wrap">' +
+      '<div class="head"><span class="kicker">' + esc(t("home.plansKicker")) + "</span><h2>" + esc(t("home.plansH")) + "</h2><p>" + esc(t("home.plansP")) + "</p></div>" +
+      '<div class="plans">' + plans.map(planCard).join("") + "</div>" +
+    "</div></section>" +
+    '<section class="section"><div class="wrap">' +
+      '<div class="head"><span class="kicker">' + esc(t("home.coachesKicker")) + "</span><h2>" + esc(t("home.coachesH")) + "</h2><p>" + esc(t("home.coachesP")) + "</p></div>" +
+      '<div class="coaches">' + coaches.map(coachCard).join("") + "</div>" +
+      '<div style="margin-top:30px"><a class="btn btn-ghost" href="schedule.html">' + esc(t("cta.schedule")) + " " + ic("arrow", "i-inline arrow-i") + "</a></div>" +
+    "</div></section>" +
+    '<section class="section surf"><div class="wrap">' + joinBlock("home") + "</div></section>";
+  };
+
+  R.packages = function () {
+    return pageHead("packages", "plans.h", "plans.p") +
+      '<section class="section"><div class="wrap">' +
+        '<div class="plans">' + (t("plans.items") || []).map(planCard).join("") + "</div>" +
+        '<p style="margin-top:26px;font-size:13.5px;color:var(--muted)">' + esc(t("plans.note")) + "</p>" +
+      "</div></section>" +
+      '<section class="section surf"><div class="wrap">' + joinBlock("page") + "</div></section>";
+  };
+
+  R.schedule = function () {
+    var days = t("schedule.days") || [];
+    var classes = t("schedule.classes") || [];
+    var cols = t("schedule.cols") || {};
+    var tabs = days.map(function (d, i) {
+      return '<button class="tab' + (i === 0 ? " on" : "") + '" type="button" data-day="' + esc(d.id) + '">' + esc(d.label) + "</button>";
+    }).join("");
+    function rows(day) {
+      var list = classes.filter(function (c) { return c.day === day; });
+      if (!list.length) return '<div class="srow"><span></span><b>—</b><span></span><span></span><span></span></div>';
+      return list.map(function (c) {
+        return '<div class="srow"><span class="time num">' + esc(c.time) + "</span>" +
+          "<b>" + esc(c.name) + '</b><span class="cch">' + esc(c.coach) + '</span>' +
+          '<span class="dur">' + esc(c.dur) + '</span>' +
+          '<span><span class="badge ' + (c.status === "hot" ? "hot" : c.status === "full" ? "full" : "") + '">' + esc(c.spots) + "</span></span></div>";
+      }).join("");
+    }
+    return pageHead("schedule") +
+      '<section class="section"><div class="wrap">' +
+        '<div class="tabs" id="dayTabs">' + tabs + "</div>" +
+        '<div class="sched"><div class="srow shd"><span>' + esc(cols.time) + "</span><span>" + esc(cols.class) + "</span><span>" + esc(cols.coach) + "</span><span>" + esc(cols.dur) + "</span><span>" + esc(cols.spots) + "</span></div>" +
+          '<div id="schedRows">' + rows(days[0].id) + "</div></div>" +
+        '<div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">' +
+          '<a class="btn btn-lime" href="' + waLink(t("js.waIntro")) + '" target="_blank" rel="noopener">' + esc(t("cta.wa")) + "</a>" +
+          '<a class="btn btn-ghost" href="join.html">' + esc(t("cta.join")) + "</a></div>" +
+      "</div></section>";
+  };
+
+  R.coaches = function () {
+    return pageHead("coaches") +
+      '<section class="section"><div class="wrap">' +
+        '<div class="coaches">' + (t("coaches.items") || []).map(coachCard).join("") + "</div>" +
+      "</div></section>" +
+      '<section class="section surf"><div class="wrap">' + joinBlock("page") + "</div></section>";
+  };
+
+  R.join = function () {
+    var pol = t("join.policy") || [];
+    return pageHead("join") +
+      '<section class="section"><div class="wrap">' + joinBlock("page") + "</div></section>" +
+      '<section class="section surf"><div class="wrap cgrid">' +
+        "<div><h2 style=\"font-size:22px\">" + esc(t("join.policyH")) + "</h2>" +
+          '<ul class="notes" style="margin-top:16px">' + pol.map(function (p) { return "<li>" + ic("check") + "<span>" + esc(p) + "</span></li>"; }).join("") + "</ul></div>" +
+        "<div><h2 style=\"font-size:22px\">" + esc(t("contact.hoursH")) + "</h2>" +
+          '<div style="margin-top:14px">' + (t("contact.hours") || []).map(function (h) {
+            return '<div class="hrow"><span>' + esc(h.d) + "</span><b>" + esc(h.t) + "</b></div>";
+          }).join("") + "</div></div>" +
+      "</div></section>";
+  };
+
+  R.contact = function () {
+    var faq = t("contact.faq") || [];
+    return pageHead("contact") +
+      '<section class="section"><div class="wrap cgrid">' +
+        "<div>" +
+          '<div class="crow">' + ic("pin") + "<div><small>" + esc(t("contact.addrH")) + "</small><b>" + esc(t("contact.addr")) + '</b><p style="font-size:14px;color:var(--muted)">' + esc(t("contact.addrNote")) + "</p></div></div>" +
+          '<div class="crow">' + ic("phone") + "<div><small>" + esc(t("contact.phoneH")) + '</small><b><a class="num" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + '</a></b><p style="font-size:14px;color:var(--muted)">' + (lang === "ar" ? "واتساب" : "WhatsApp") + ': <span class="num">' + esc(C.phone || "") + "</span></p></div></div>" +
+          '<div class="crow">' + ic("clock") + "<div><small>" + esc(t("contact.hoursH")) + "</small>" + (t("contact.hours") || []).map(function (h) {
+            return '<div class="hrow"><span>' + esc(h.d) + "</span><b>" + esc(h.t) + "</b></div>";
+          }).join("") + "</div></div>" +
+          '<div class="crow">' + ic("dumbbell") + "<div><small>" + esc(t("contact.extraH")) + "</small><p>" + esc(t("contact.extra")) + "</p></div></div>" +
+          '<div style="display:flex;gap:10px;margin-top:26px;flex-wrap:wrap">' +
+            '<a class="btn btn-wa" href="' + waLink(t("js.waIntro")) + '" target="_blank" rel="noopener">' + ic("wa") + " " + esc(t("cta.wa")) + "</a>" +
+            '<a class="btn btn-ghost" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(t("cta.call")) + "</a></div>" +
+        "</div>" +
+        "<div><h2 style=\"font-size:22px\">" + esc(t("contact.faqH")) + '</h2><div class="faq">' + faq.map(function (f) {
+          return '<div class="fq"><b>' + esc(f.q) + "</b><p>" + esc(f.a) + "</p></div>";
+        }).join("") + "</div></div>" +
+      "</div></section>";
+  };
+
+  function wireSchedule() {
+    var tabs = document.getElementById("dayTabs");
+    var box = document.getElementById("schedRows");
+    if (!tabs || !box) return;
+    var classes = t("schedule.classes") || [];
+    tabs.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-day]");
+      if (!b) return;
+      var day = b.getAttribute("data-day");
+      Array.prototype.forEach.call(tabs.querySelectorAll(".tab"), function (x) { x.classList.toggle("on", x === b); });
+      box.innerHTML = classes.filter(function (c) { return c.day === day; }).map(function (c) {
+        return '<div class="srow"><span class="time num">' + esc(c.time) + "</span>" +
+          "<b>" + esc(c.name) + '</b><span class="cch">' + esc(c.coach) + '</span>' +
+          '<span class="dur">' + esc(c.dur) + '</span>' +
+          '<span><span class="badge ' + (c.status === "hot" ? "hot" : c.status === "full" ? "full" : "") + '">' + esc(c.spots) + "</span></span></div>";
+      }).join("");
+    });
+  }
+
+  function load() {
+    fetch("content/" + lang + ".json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      data = d;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.title = t("meta.title");
+      var m = document.querySelector('meta[name="description"]');
+      if (m) m.setAttribute("content", t("meta.desc"));
+      chrome();
+      var host = document.querySelector("[data-render]");
+      var key = host ? host.getAttribute("data-render") : page;
+      if (R[key]) host.innerHTML = R[key]();
+      if (key === "home") wireJoin("home");
+      if (key === "packages" || key === "coaches" || key === "join") wireJoin("page");
+      if (key === "schedule") wireSchedule();
+    }).catch(function (e) { console.error(e); });
+  }
+  load();
+})();
