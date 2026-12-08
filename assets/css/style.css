@@ -262,3 +262,43 @@ html[dir="rtl"] .arrow-i{transform:scaleX(-1)}
 .shopnote{margin-top:22px;font-size:13.5px;color:var(--muted)}
 @media(max-width:980px){.shop{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.shop{grid-template-columns:1fr}.prod .art{aspect-ratio:16/9}.prod .art svg{width:34%;height:70%}}
+
+/* ---- cart ---- */
+.cartbtn{position:relative;display:inline-flex;align-items:center;background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;padding:9px 10px;cursor:pointer;transition:.14s}
+.cartbtn:hover{border-color:var(--lime)}
+.cartbtn svg{width:19px;height:19px;fill:none;stroke:var(--white);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cartbtn .badge{position:absolute;top:-7px;inset-inline-start:-7px;min-width:19px;height:19px;border-radius:10px;background:var(--lime);color:var(--lime-dark);font-size:11px;line-height:19px;text-align:center;padding:0 5px;font-weight:800}
+.cartbtn .badge.hide{display:none}
+.prow-b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.add{background:var(--lime);border:1px solid var(--lime);color:var(--lime-dark);border-radius:10px;padding:10px 12px;font-family:var(--ar);font-size:12.5px;font-weight:800;cursor:pointer;transition:.14s;white-space:nowrap}
+.add:hover{filter:brightness(.92);transform:translateY(-1px)}
+.cartshell{position:relative;z-index:80}
+.cartov{position:fixed;inset:0;background:rgba(5,6,4,.62);opacity:0;pointer-events:none;transition:opacity .2s}
+.cartov.open{opacity:1;pointer-events:auto}
+.cartdrw{position:fixed;top:0;inset-inline-start:0;height:100%;width:392px;max-width:93vw;background:var(--surface);border-inline-end:1px solid var(--line-2);box-shadow:0 20px 60px rgba(0,0,0,.5);transform:translateX(-105%);transition:transform .24s ease;display:flex;flex-direction:column;color:var(--white)}
+html[dir=rtl] .cartdrw{transform:translateX(105%)}
+.cartdrw.open{transform:translateX(0)!important}
+.cart-hd{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line)}
+.cart-hd b{font-family:var(--cond);font-size:20px;color:var(--white);letter-spacing:.02em}
+.cart-hd button{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--white)}
+.cart-bd{flex:1;overflow:auto;padding:6px 16px}
+.ci{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci-t b{display:block;font-size:14.5px;color:var(--white)}
+.ci-t span{font-size:11.5px;color:var(--muted)}
+.ci-q{display:flex;align-items:center;gap:7px}
+.ci-q button{width:28px;height:28px;border:1px solid var(--line-2);background:var(--surface-2);border-radius:9px;cursor:pointer;font-size:16px;line-height:1;color:var(--white)}
+.ci-q button:hover{background:var(--lime);color:var(--lime-dark);border-color:var(--lime)}
+.ci-q b{min-width:20px;text-align:center;font-size:14px;color:var(--white)}
+.ci-p{font-size:15px;min-width:54px;text-align:center;color:var(--lime);font-weight:700}
+.ci-x{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+.ci-empty{color:var(--muted);font-size:14px;padding:24px 0}
+.cart-ft{padding:16px 16px 22px;border-top:1px solid var(--line);background:var(--surface-2)}
+.cart-tot{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;margin-bottom:12px;color:var(--white)}
+.cart-tot b{font-family:var(--cond);font-size:26px;color:var(--lime);font-variant-numeric:tabular-nums}
+.cart-ft .btn{width:100%;display:block;text-align:center}
+.cart-ft .btn.off{opacity:.45;pointer-events:none}
+.cart-note{font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(-50%) translateY(20px);background:var(--lime);color:var(--lime-dark);padding:11px 20px;border-radius:10px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:90}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+html.lock{overflow:hidden}
+@media(max-width:640px){.cartdrw{width:100%;max-width:100%}}
