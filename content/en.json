@@ -645,5 +645,22 @@
     "note": "Pay cash at the gym or by transfer; pickup at reception.",
     "msgHdr": "Hello, I'd like to order from Erada store:",
     "msgTotal": "Total"
+  },
+  "calc": {
+    "kicker": "Plan calculator",
+    "h": "Price your membership by the sessions you actually use",
+    "p": "Set your sessions per week and the type, and see the monthly cost plus the cheaper plan.",
+    "nL": "Sessions per week",
+    "kindL": "Session type",
+    "kindG": "Group",
+    "kindP": "Personal",
+    "perL": "Price per session",
+    "totalL": "Monthly cost",
+    "unit": "EGP",
+    "tipG": "The Gym + Classes plan at {p} EGP includes 12 classes a month - cheaper than this.",
+    "tipP": "The Personal training plan at {p} EGP includes 8 sessions a month - cheaper than this.",
+    "cta": "Book the sessions on WhatsApp",
+    "note": "Estimate based on 4 weeks a month. The per-session price is derived from the published plans.",
+    "msgHdr": "Hello, I would like to book at Erada:"
   }
 }

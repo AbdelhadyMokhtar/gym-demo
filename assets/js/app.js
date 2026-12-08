@@ -166,6 +166,40 @@
     build();
   }
 
+
+  function calcSection() {
+    var items = t("plans.items") || [];
+    function price(id) { for (var i = 0; i < items.length; i++) { if (items[i].id === id) return items[i].price; } return 0; }
+    function sessions(id, fb) {
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id !== id) continue;
+        var fs = items[i].features || [];
+        for (var j = 0; j < fs.length; j++) { var m = String(fs[j].t).match(/[0-9٠-٩]+/); if (m) return parseInt(String(m[0]).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }), 10); }
+      }
+      return fb;
+    }
+    var pG = price("group") || 1400, pP = price("pt") || 3200;
+    var sG = sessions("group", 12) || 12, sP = sessions("pt", 8) || 8;
+    var rG = Math.round(pG / sG), rP = Math.round(pP / sP);
+    return '<section class="calc" id="calc" data-rate-g="' + rG + '" data-rate-p="' + rP + '" data-plan-g="' + pG + '" data-plan-p="' + pP + '"' +
+      ' data-unit="' + esc(t("calc.unit")) + '" data-msg-hdr="' + esc(t("calc.msgHdr")) + '" data-n-l="' + esc(t("calc.nL")) + '"' +
+      ' data-kind-l="' + esc(t("calc.kindL")) + '" data-kind-g="' + esc(t("calc.kindG")) + '" data-kind-p="' + esc(t("calc.kindP")) + '"' +
+      ' data-total-l="' + esc(t("calc.totalL")) + '" data-tip-g="' + esc(t("calc.tipG")) + '" data-tip-p="' + esc(t("calc.tipP")) + '">' +
+      '<div class="wrap"><div class="calc-in">' +
+      '<div class="calc-hd"><span class="kicker">' + esc(t("calc.kicker")) + "</span><h2>" + esc(t("calc.h")) + "</h2><p>" + esc(t("calc.p")) + "</p></div>" +
+      '<div class="calc-bd">' +
+      '<div class="calc-f"><span class="calc-l">' + esc(t("calc.kindL")) + '</span><div class="calc-opts" id="gxKind">' +
+      '<button type="button" class="on" data-kind="group">' + esc(t("calc.kindG")) + "</button>" +
+      '<button type="button" data-kind="pt">' + esc(t("calc.kindP")) + "</button></div></div>" +
+      '<label class="calc-f"><span class="calc-l">' + esc(t("calc.nL")) + '<b id="gxSessionsOut">3</b></span>' +
+      '<input type="range" id="gxSessions" min="1" max="6" step="1" value="3" aria-label="' + esc(t("calc.nL")) + '"></label>' +
+      '<div class="calc-rows"><div><span>' + esc(t("calc.perL")) + '</span><b id="gxPer">—</b></div></div>' +
+      '<div class="calc-out"><span>' + esc(t("calc.totalL")) + '</span><b id="gxTotal">1,404</b><small>' + esc(t("calc.unit")) + "</small></div>" +
+      '<p class="calc-tip" id="gxTip" style="display:none"></p>' +
+      '<a class="btn btn-lime calc-cta" id="gxCta" href="#" target="_blank" rel="noopener">' + esc(t("calc.cta")) + "</a>" +
+      '<p class="calc-note">' + esc(t("calc.note")) + "</p>" +
+      "</div></div></div></section>";
+  }
   var R = {};
 
   R.home = function () {
@@ -214,7 +248,7 @@
       '<div class="coaches">' + coaches.map(coachCard).join("") + "</div>" +
       '<div style="margin-top:30px"><a class="btn btn-ghost" href="schedule.html">' + esc(t("cta.schedule")) + " " + ic("arrow", "i-inline arrow-i") + "</a></div>" +
     "</div></section>" +
-    '<section class="section surf"><div class="wrap">' + joinBlock("home") + "</div></section>";
+    '<section class="section surf"><div class="wrap">' + joinBlock("home") + "</div></section>" + calcSection();
   };
 
   R.packages = function () {
@@ -464,4 +498,143 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") cartOpen(false); });
 
   load();
+})();
+
+/* ================= PRO layer: reveal, count-up, plan calculator ================= */
+(function () {
+  "use strict";
+  var C = window.CONFIG || {};
+  var RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var STAG = ".plan,.coach,.feat,.stat,.calc-opts button";
+  var CNT = ".stat b";
+
+  function toNum(v) {
+    return parseFloat(String(v).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[^0-9.]/g, "")) || 0;
+  }
+  function animNum(el, to) {
+    if (!el) return;
+    if (RM) { el.textContent = to.toLocaleString("en-US"); return; }
+    var from = toNum(el.textContent);
+    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+    if (from === to) { el.textContent = to.toLocaleString("en-US"); return; }
+    var t0 = performance.now(), D = 520;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e).toLocaleString("en-US");
+      if (k < 1) requestAnimationFrame(step); else el.textContent = to.toLocaleString("en-US");
+    }
+    requestAnimationFrame(step);
+  }
+  function countUp(el) {
+    if (el.__c) return; el.__c = 1;
+    var raw = el.textContent.trim();
+    var m = raw.match(/^([^0-9٠-٩]*)([0-9٠-٩][0-9٠-٩,.]*)([^0-9]*)$/);
+    if (!m) return;
+    var pre = m[1], digits = m[2], suf = m[3], target = toNum(digits);
+    if (!isFinite(target) || target <= 0) return;
+    if (RM) { el.textContent = raw; return; }
+    var dec = (digits.split(".")[1] || "").length, t0 = performance.now(), D = 900;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3), v = target * e;
+      el.textContent = pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US")) + suf;
+      if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
+    }
+    el.textContent = pre + (dec ? (0).toFixed(dec) : "0") + suf;
+    requestAnimationFrame(step);
+  }
+
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      if (en.target.hasAttribute("data-cnt")) countUp(en.target);
+      else en.target.classList.add("in");
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }) : null;
+
+  function watch(el) {
+    if (!io) { el.classList.add("in"); if (el.hasAttribute("data-cnt")) countUp(el); return; }
+    io.observe(el);
+  }
+  var busy = false;
+  function enhance() {
+    if (busy) return; busy = true;
+    var root = document.querySelector("[data-render]") || document.body;
+    if (root) {
+      Array.prototype.forEach.call(root.querySelectorAll("section,.stats,.trustbar,.calc"), function (s) {
+        if (s.classList.contains("reveal") || s.closest(".hero") || s.id === "calc") return;
+        s.classList.add("reveal"); watch(s);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll(STAG), function (el) {
+        if (el.classList.contains("reveal")) return;
+        var sibs = el.parentNode ? el.parentNode.children : [], idx = Array.prototype.indexOf.call(sibs, el);
+        el.classList.add("reveal");
+        el.style.setProperty("--d", Math.min(idx, 6) * 70 + "ms");
+        watch(el);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll(CNT), function (el) {
+        if (el.hasAttribute("data-cnt")) return;
+        el.setAttribute("data-cnt", "1"); watch(el);
+      });
+    }
+    busy = false;
+  }
+
+  /* ---- plan calculator ---- */
+  function waLink(x) { return "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(x); }
+  function calc() {
+    var box = document.getElementById("calc");
+    if (!box || box.__w) return;
+    box.__w = 1;
+    var st = { n: 3, kind: "group" };
+    var rateG = parseFloat(box.getAttribute("data-rate-g")) || 0;
+    var rateP = parseFloat(box.getAttribute("data-rate-p")) || 0;
+    var planG = parseFloat(box.getAttribute("data-plan-g")) || 0;
+    var planP = parseFloat(box.getAttribute("data-plan-p")) || 0;
+    var inp = document.getElementById("gxSessions"), out = document.getElementById("gxSessionsOut");
+    var tot = document.getElementById("gxTotal"), per = document.getElementById("gxPer");
+    var tip = document.getElementById("gxTip"), cta = document.getElementById("gxCta");
+    var unit = box.getAttribute("data-unit") || "";
+    function render(anim) {
+      var rate = st.kind === "group" ? rateG : rateP;
+      var monthly = Math.round(st.n * 4 * rate);
+      animNum(tot, monthly);
+      if (per) per.textContent = Math.round(rate).toLocaleString("en-US") + " " + unit;
+      if (out) out.textContent = st.n;
+      var planPrice = st.kind === "group" ? planG : planP;
+      var txt = "";
+      if (planPrice && monthly >= planPrice) txt = box.getAttribute(st.kind === "group" ? "data-tip-g" : "data-tip-p").replace("{p}", planPrice.toLocaleString("en-US"));
+      if (tip) { tip.textContent = txt; tip.style.display = txt ? "" : "none"; }
+      var msg = box.getAttribute("data-msg-hdr") + "\n" +
+        "• " + box.getAttribute("data-n-l") + ": " + st.n + "\n" +
+        "• " + box.getAttribute("data-kind-l") + ": " + (st.kind === "group" ? box.getAttribute("data-kind-g") : box.getAttribute("data-kind-p")) + "\n" +
+        box.getAttribute("data-total-l") + ": " + monthly + " " + unit;
+      if (cta) cta.href = waLink(msg);
+    }
+    if (inp) inp.addEventListener("input", function () { st.n = parseInt(inp.value, 10) || 1; render(true); });
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("#gxKind button");
+      if (!b) return;
+      Array.prototype.forEach.call(b.parentNode.children, function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      st.kind = b.getAttribute("data-kind");
+      render(true);
+    });
+    render(false);
+  }
+
+  function boot() {
+    var host = document.querySelector("[data-render]");
+    if (host && !host.__mo) {
+      host.__mo = 1;
+      new MutationObserver(function () { setTimeout(function () { enhance(); calc(); }, 60); }).observe(host, { childList: true });
+    }
+    enhance(); calc();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  var iv = setInterval(function () {
+    var host = document.querySelector("[data-render]");
+    if (host && host.children.length) { clearInterval(iv); boot(); }
+  }, 80);
 })();
