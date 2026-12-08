@@ -34,7 +34,7 @@
     try { return Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-GB"); } catch (e) { return String(n); }
   }
   function waLink(text) { return "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(text); }
-  var NAV = ["home", "packages", "schedule", "coaches", "join", "contact"];
+  var NAV = ["home", "packages", "schedule", "coaches", "store", "join", "contact"];
   function href(p) { return p === "home" ? "index.html" : p + ".html"; }
 
   function chrome() {
@@ -248,6 +248,35 @@
         '<div class="coaches">' + (t("coaches.items") || []).map(coachCard).join("") + "</div>" +
       "</div></section>" +
       '<section class="section surf"><div class="wrap">' + joinBlock("page") + "</div></section>";
+  };
+
+
+  var ART = {
+    protein: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="30" y="34" width="60" height="66" rx="7"/><rect x="37" y="23" width="46" height="11" rx="3"/><path d="M42 60h36M42 71h22"/></svg>',
+    shaker: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M45 40h30l-4 60H49z"/><rect x="47" y="27" width="26" height="13" rx="3"/><path d="M49 60h22M49 72h22"/></svg>',
+    tee: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M43 30 26 41l9 15 8-5v39h34V51l8 5 9-15-17-11-10 6h-14z"/><path d="M50 36h20"/></svg>',
+    gloves: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="44" width="44" height="46" rx="13"/><path d="M49 44v-9M60 44v-11M71 44v-9M38 68h44"/></svg>',
+    belt: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="24" y="50" width="72" height="21" rx="4"/><rect x="33" y="55" width="17" height="11" rx="2"/><path d="M63 50v21M74 50v21"/></svg>',
+    towel: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="33" y="42" width="54" height="38" rx="5"/><path d="M33 54h54M33 66h54M45 42v38"/></svg>'
+  };
+  function prodCard(p) {
+    var msg = t("js.orderTpl").replace("{name}", p.name).replace("{price}", p.price);
+    return '<article class="prod"><div class="art">' + (ART[p.art] || ART.shaker) + "</div>" +
+      '<div class="pinfo"><span class="ptag">' + esc(p.tag) + "</span>" +
+      "<h3>" + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>" +
+      '<div class="prow"><b class="pprice num">' + esc(p.price) + "</b>" +
+      '<a class="btn btn-lime btn-sm" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + esc(t("cta.order")) + "</a></div>" +
+      "</div></article>";
+  }
+  R.store = function () {
+    return pageHead("store") +
+      '<section class="section"><div class="wrap">' +
+        '<div class="shop">' + (t("store.items") || []).map(prodCard).join("") + "</div>" +
+        '<p class="shopnote">' + esc(t("store.note")) + "</p>" +
+        '<div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">' +
+          '<a class="btn btn-wa" href="' + waLink(t("js.waIntro")) + '" target="_blank" rel="noopener">' + esc(t("cta.wa")) + "</a>" +
+          '<a class="btn btn-ghost" href="join.html">' + esc(t("cta.join")) + "</a></div>" +
+      "</div></section>";
   };
 
   R.join = function () {
