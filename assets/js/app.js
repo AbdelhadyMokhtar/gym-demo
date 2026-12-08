@@ -188,7 +188,7 @@
           '<rect x="168" y="111" width="11" height="18" rx="4" class="bar2"/>' +
           '<rect x="75" y="117" width="90" height="6" rx="3" class="bar"/>' +
         "</svg>" +
-        '<div class="hchip">' + ic("chart") + "<span>" + (lang === "ar" ? "متابعة كل ٤ أسابيع" : "Check-in every 4 weeks") + "</span></div>" +
+        '<div class="hchip">' + ic("chart") + "<span>" + (lang === "ar" ? "متابعة كل 4 أسابيع" : "Check-in every 4 weeks") + "</span></div>" +
       "</div></div>" +
     "</div></section>" +
     '<div class="trustbar"><div class="wrap">' + (t("home.trust") || []).map(function (x, i) {
