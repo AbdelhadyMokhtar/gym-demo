@@ -93,6 +93,20 @@
       "The trial session is free with no commitment",
       "We start with measurements and a movement assessment",
       "You can change your coach at any time"
+    ],
+    "trust": [
+      {
+        "t": "A coach in every session",
+        "d": "Not a plan on paper - someone fixing your form"
+      },
+      {
+        "t": "Measured every 4 weeks",
+        "d": "Your numbers logged and compared"
+      },
+      {
+        "t": "Instant booking on WhatsApp",
+        "d": "No calls, no waiting"
+      }
     ]
   },
   "plans": {
