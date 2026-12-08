@@ -71,6 +71,8 @@
         '<div><h4>' + esc(t("foot.contactH")) + '</h4><div class="flinks">' +
           '<a class="num" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + "</a>" +
           '<a href="' + waLink(t("js.waIntro")) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+          '<a href="join.html">' + esc(t("cta.join")) + "</a></div></div>" +
+        '<div><h4>' + (lang === "ar" ? "العنوان والمواعيد" : "Location &amp; hours") + '</h4><div class="flinks">' +
           "<span style=\"color:#9BA396\">" + esc(t("contact.addr")) + "</span>" +
           "<span style=\"color:#9BA396\">" + esc(t("top.hours")) + "</span></div></div>" +
         "</div>" +
@@ -176,14 +178,23 @@
         '<a class="btn btn-ghost" href="packages.html">' + esc(t("cta.plans")) + "</a></div>" +
         '<div class="hero-note"><span>' + ic("check") + " " + esc(t("home.noteA")) + "</span><span>" + ic("check") + " " + esc(t("home.noteB")) + "</span></div>" +
       "</div>" +
-      '<div class="hero-art"><span class="big">12</span>' +
-        '<svg viewBox="0 0 240 240" aria-hidden="true">' +
-          '<circle cx="120" cy="120" r="104" stroke-opacity=".22"/>' +
-          '<path d="M52 120h136"/>' +
-          '<path d="M60 96v48M76 88v64M180 88v64M164 96v48"/>' +
-          '<circle cx="120" cy="120" r="14" stroke-opacity=".6"/>' +
-        "</svg></div>" +
+      '<div class="hero-art"><div class="hpanel">' +
+        '<span class="big">12</span>' +
+        '<svg class="hsvg" viewBox="0 0 240 240" aria-hidden="true">' +
+          '<circle cx="120" cy="120" r="102" class="ring"/>' +
+          '<rect x="44" y="104" width="14" height="32" rx="5" class="bar"/>' +
+          '<rect x="182" y="104" width="14" height="32" rx="5" class="bar"/>' +
+          '<rect x="61" y="111" width="11" height="18" rx="4" class="bar2"/>' +
+          '<rect x="168" y="111" width="11" height="18" rx="4" class="bar2"/>' +
+          '<rect x="75" y="117" width="90" height="6" rx="3" class="bar"/>' +
+        "</svg>" +
+        '<div class="hchip">' + ic("chart") + "<span>" + (lang === "ar" ? "متابعة كل ٤ أسابيع" : "Check-in every 4 weeks") + "</span></div>" +
+      "</div></div>" +
     "</div></section>" +
+    '<div class="trustbar"><div class="wrap">' + (t("home.trust") || []).map(function (x, i) {
+      var tic = ["dumbbell", "chart", "wa"][i] || "check";
+      return '<div><span class="ti">' + ic(tic) + "</span><span><b>" + esc(x.t) + "</b><small>" + esc(x.d) + "</small></span></div>";
+    }).join("") + "</div></div>" +
     '<div class="stats"><div class="wrap">' + (t("stats") || []).map(function (s) {
       return '<div class="stat"><b>' + esc(s.v) + "</b><span>" + esc(s.label) + "</span></div>";
     }).join("") + "</div></div>" +
