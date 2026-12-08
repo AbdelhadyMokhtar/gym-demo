@@ -69,7 +69,7 @@
           NAV.map(function (k) { return '<a href="' + href(k) + '">' + esc(t("nav." + k)) + "</a>"; }).join("") +
           '<a href="case-study.html">' + (lang === "ar" ? "دراسة الحالة" : "Case study") + "</a></div></div>" +
         '<div><h4>' + esc(t("foot.contactH")) + '</h4><div class="flinks">' +
-          '<a class="num" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + "</a>" +
+          '<a class="num phn" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + "</a>" +
           '<a href="' + waLink(t("js.waIntro")) + '" target="_blank" rel="noopener">WhatsApp</a>' +
           '<a href="join.html">' + esc(t("cta.join")) + "</a></div></div>" +
         '<div><h4>' + (lang === "ar" ? "العنوان والمواعيد" : "Location &amp; hours") + '</h4><div class="flinks">' +
@@ -399,7 +399,7 @@
       '<section class="section"><div class="wrap cgrid">' +
         "<div>" +
           '<div class="crow">' + ic("pin") + "<div><small>" + esc(t("contact.addrH")) + "</small><b>" + esc(t("contact.addr")) + '</b><p style="font-size:14px;color:var(--muted)">' + esc(t("contact.addrNote")) + "</p></div></div>" +
-          '<div class="crow">' + ic("phone") + "<div><small>" + esc(t("contact.phoneH")) + '</small><b><a class="num" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + '</a></b><p style="font-size:14px;color:var(--muted)">' + (lang === "ar" ? "واتساب" : "WhatsApp") + ': <span class="num">' + esc(C.phone || "") + "</span></p></div></div>" +
+          '<div class="crow">' + ic("phone") + "<div><small>" + esc(t("contact.phoneH")) + '</small><b><a class="num phn" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + '</a></b><p style="font-size:14px;color:var(--muted)">' + (lang === "ar" ? "واتساب" : "WhatsApp") + ': <span class="num phn">' + esc(C.phone || "") + "</span></p></div></div>" +
           '<div class="crow">' + ic("clock") + "<div><small>" + esc(t("contact.hoursH")) + "</small>" + (t("contact.hours") || []).map(function (h) {
             return '<div class="hrow"><span>' + esc(h.d) + "</span><b>" + esc(h.t) + "</b></div>";
           }).join("") + "</div></div>" +
