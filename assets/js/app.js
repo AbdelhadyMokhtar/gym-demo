@@ -31,7 +31,7 @@
   }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function num(n) {
-    try { return Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-GB"); } catch (e) { return String(n); }
+    try { return Number(n).toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB"); } catch (e) { return String(n); }
   }
   function waLink(text) { return "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(text); }
   var NAV = ["home", "packages", "schedule", "coaches", "store", "join", "contact"];
